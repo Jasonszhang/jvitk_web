@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+
+const title = '关于我们 | 捷创智为 JVI Tech';
+const description =
+  '深圳捷创智为科技有限公司专注于建筑建材批发与零售，深耕大湾区工程项目建材配套。';
+const keywords = '捷创智为,关于,建材,大湾区';
+
+const timeline = [
+  { year: '2014', text: '创始人正式投身建材行业，积累行业供应链与项目服务经验' },
+  { year: '2018', text: '开展前期筹备，布局大湾区建材批发业务' },
+  { year: '2020', text: '前身企业成立，聚焦市政、建筑管材批发业务' },
+  { year: '2021', text: '拓展薄壁不锈钢管材产品线，完善给排水产品矩阵' },
+  { year: '2022', text: '业务规模稳步增长，年销售额首次突破千万' },
+  { year: '2023', text: '入选中国建筑、特区建工、深圳建工、广田集团等分供合作单位' },
+  { year: '2024', text: '持续拓展项目资源，累计服务合作客户 50+ 家' },
+  { year: '2025', text: '完成品牌全面升级，启用"捷创智为"全新品牌，深耕优质工程客户' },
+  { year: '2026', text: '夯实大湾区供应能力，迈向一站式建材配套服务新阶段' },
+];
+
+const promises = [
+  { icon: '✓', title: '正品保障', desc: '所有产品均来自正规渠道，规格、材质、性能严格把关。' },
+  { icon: '⏱', title: '快速响应', desc: '7×24 业务响应，1 个工作日内回复您的咨询与报价请求。' },
+  { icon: '🚚', title: '仓配一体化', desc: '深圳设仓并配套室外堆场，可按工程进度分批次配送交付。' },
+  { icon: '🛠', title: '售后无忧', desc: '提供选型建议、技术参考与售后跟进，全程配套支持。' },
+];
+---
+
+<BaseLayout title={title} description={description} keywords={keywords}>
+  <!-- 区块 1: 页面 Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-hero__title">关于捷创智为</h1>
+      <div class="page-hero__en">ABOUT JVI TECH</div>
+      <p class="page-hero__sub">立足深圳，辐射大湾区的服务型建材供应商</p>
+    </div>
+  </section>
+
+  <!-- 区块 2: 企业介绍 -->
+  <section class="section">
+    <div class="container">
+      <SectionTitle zh="企业介绍" en="COMPANY PROFILE" />
+      <div style="max-width: 800px; margin: 0 auto;">
+        <p style="font-size: var(--text-base); color: var(--color-text-secondary); line-height: 1.95; margin-bottom: var(--space-4);">
+          深圳捷创智为科技有限公司坐落于深圳市龙华区，专注于建筑建材领域的批发与零售业务。公司主营薄壁不锈钢管、塑料管材及配件、钢材钢管、桥架、阀门配件、电线电缆、消防器材及配套辅材等产品，覆盖给排水管材、机电配套、五金辅材等多品类物资供应。
+        </p>
+        <p style="font-size: var(--text-base); color: var(--color-text-secondary); line-height: 1.95; margin-bottom: var(--space-4);">
+          公司产品品类丰富、规格齐全，品质稳定可靠，广泛应用于建筑建设、市政工程、污水处理、通信网络工程项目，同时深度服务学校、医院、商业综合体等公建项目。
+        </p>
+        <p style="font-size: var(--text-base); color: var(--color-text-secondary); line-height: 1.95; margin-bottom: var(--space-4);">
+          业务以深圳为核心，辐射广州、惠州、佛山、珠海、东莞等粤港澳大湾区主要城市，构建高效的区域建材供应服务网络。
+        </p>
+        <p style="font-size: var(--text-base); color: var(--color-text-secondary); line-height: 1.95;">
+          自成立以来，公司恪守 "科学管理创造核心竞争力，服务至上铸就竞争品牌" 的经营方针，秉持 "信誉第一，诚信为本" 的经营理念。公司配置零售门店、室内仓库与室外堆场，组建管理、销售、售后、仓储、运输一体化团队及完善运营体系。未来，企业立足服务型建材赛道，致力树立行业典范，持续加大资金与人才投入，整合上下游优质资源，为广大客户提供高性价比产品以及一站式全方位建材供应解决方案。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块 3: 使命愿景 -->
+  <section class="section section--soft">
+    <div class="container">
+      <SectionTitle zh="使命 · 愿景" en="MISSION & VISION" />
+      <div class="mv-grid">
+        <div class="mv-card">
+          <div class="mv-card__icon">◆</div>
+          <h3 class="mv-card__title">企业使命</h3>
+          <p class="mv-card__desc">汇聚优质建材资源，为工程项目提供可靠高效的一站式物资配套服务。</p>
+        </div>
+        <div class="mv-card" style="border-top-color: var(--color-text-primary);">
+          <div class="mv-card__icon" style="background: rgba(15,15,15,0.08); color: var(--color-text-primary);">◆</div>
+          <h3 class="mv-card__title">企业愿景</h3>
+          <p class="mv-card__desc">深耕大湾区建材供应链，打造值得信赖的服务型建材标杆企业。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块 4: 发展历程 -->
+  <section class="section">
+    <div class="container">
+      <SectionTitle zh="发展历程" en="OUR JOURNEY" sub="每一步，都是与客户的共同成长" />
+      <div class="timeline">
+        {timeline.map(t => (
+          <div class="tl-item">
+            <span class="tl-item__dot"></span>
+            <div class="tl-item__year">{t.year}</div>
+            <div class="tl-item__text">{t.text}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块 5: 服务承诺（替团队/资质） -->
+  <section class="section section--soft">
+    <div class="container">
+      <SectionTitle zh="我们的承诺" en="OUR COMMITMENT" sub="围绕工程项目场景，提供可靠、稳定的配套服务" />
+      <div class="promise-grid">
+        {promises.map(p => (
+          <div class="promise-card">
+            <div class="promise-card__icon">{p.icon}</div>
+            <h3 class="promise-card__title">{p.title}</h3>
+            <p class="promise-card__desc">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 CTA -->
+  <ContactCTA />
+</BaseLayout>

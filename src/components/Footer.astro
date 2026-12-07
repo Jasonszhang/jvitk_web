@@ -1,0 +1,60 @@
+---
+const year = new Date().getFullYear();
+const quickLinks = [
+  { href: '/', label: '首页' },
+  { href: '/about', label: '关于我们' },
+  { href: '/products', label: '产品中心' },
+  { href: '/solutions', label: '解决方案' },
+  { href: '/contact', label: '联系我们' },
+];
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__cols">
+      <div class="footer__col">
+        <img
+          src="/assets/image/logo-primary.png"
+          alt="捷创智为"
+          class="footer__logo"
+        />
+        <p>建筑给排水系统材料服务商</p>
+        <p>Supplier of Materials for Building Water Supply and Drainage Systems</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>快速链接</h4>
+        <ul>
+          {quickLinks.map(l => (
+            <li><a href={l.href}>{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>核心业务</h4>
+        <ul>
+          <li><a href="/products#stainless">薄壁不锈钢管</a></li>
+          <li><a href="/products#plastic">塑料管材</a></li>
+          <li><a href="/products#electromech">机电配套产品</a></li>
+          <li><a href="/solutions">解决方案</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>联系方式</h4>
+        <p>
+          地址：深圳市龙华区华侨新村 55 栋 105<br />
+          电话：+86 0755-12345678<br />
+          手机：+86 17854283860（24h）<br />
+          邮箱：service@jvitk.com<br />
+          工作时间：周一至周五 9:00-18:00
+        </p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      © {year} 深圳捷创智为科技有限公司 ｜ <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2025514840号</a> ｜ 保留所有权利
+    </div>
+  </div>
+</footer>

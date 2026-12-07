@@ -1,0 +1,16 @@
+---
+interface Props {
+  zh: string;
+  en?: string;
+  sub?: string;
+  variant?: 'default' | 'dark';
+}
+
+const { zh, en, sub, variant = 'default' } = Astro.props;
+---
+
+<div class={`section-title ${variant === 'dark' ? 'section-title--dark' : ''}`}>
+  {en && <div class="section-title__en">{en}</div>}
+  <h2 class="section-title__zh">{zh}</h2>
+  {sub && <p class="section-title__sub">{sub}</p>}
+</div>

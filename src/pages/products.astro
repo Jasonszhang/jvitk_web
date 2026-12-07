@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+
+const title = '产品中心 | 捷创智为 JVI Tech';
+const description =
+  '捷创智为提供薄壁不锈钢管、塑料管、机电配套等全系列建材产品，规格齐全，适用于建筑给排水、市政管网、机电工程等场景。';
+const keywords = '薄壁不锈钢管,塑料管,机电配套,管材,阀门,建材';
+
+const categories = [
+  {
+    id: 'stainless',
+    name: '薄壁不锈钢管',
+    desc: '选用 304/316L 奥氏体不锈钢材质，符合国家给排水管材标准，采用双卡压、沟槽、环压等连接工艺，广泛应用于建筑冷热水、直饮水、机电给排水系统。管材内壁光洁顺滑，不易结垢，无有害物质析出，有效避免水质二次污染，保障用水卫生安全。产品强度高、抗冲击、耐腐蚀，可适配复杂水质环境，正常使用寿命可达 70 年以上。薄壁轻量化设计兼顾承压性能，安装便捷、密封性可靠，综合运维成本低，是住宅、酒店、医院、学校、商业综合体及机电工程项目的优选供水管道解决方案。',
+    products: [
+      {
+        name: '住宅｜家装｜工装',
+        desc: '专为住宅装修及工装项目打造的小口径薄壁不锈钢管，卫生抗腐、卡压安装便捷，守护家装工装饮用水安全。',
+        img: '/assets/products/stainless/stainless-01.png',
+        params: [
+          ['材质', '304/316 不锈钢'],
+          ['口径', 'DN15-DN50'],
+          ['工作压力', '1.6Mpa'],
+          ['连接', '卡压/环压/丝接'],
+          ['表面', '抛光/酸洗钝化/PE覆塑'],
+        ],
+      },
+      {
+        name: '水务｜自来水｜泵房',
+        desc: '专为水务管网、自来水输送及泵房系统设计的大口径薄壁不锈钢管，耐腐蚀通水量大，承压稳定，保障市政供水输送安全可靠。',
+        img: '/assets/products/stainless/stainless-02.png',
+        params: [
+          ['材质', '304/316 不锈钢'],
+          ['口径', 'DN50-DN300'],
+          ['连接', '卡压/环压/沟槽/焊接'],
+          ['适用温度', '-10℃～80℃'],
+          ['表面', '抛光/酸洗钝化/哑光'],
+        ],
+      },
+      {
+        name: '净化水｜太阳能｜暖通｜工业',
+        desc: '适配净化水、太阳能、暖通及工业特殊工况的薄壁不锈钢管，卫生耐腐蚀、耐高温抗承压，满足严苛流体输送要求。',
+        img: '/assets/products/stainless/stainless-03.png',
+        params: [
+          ['材质', '304/316 不锈钢'],
+          ['口径', 'DN15-DN300'],
+          ['工作压力', '1.6Mpa'],
+          ['连接', '卡压/环压/沟槽/焊接'],
+          ['表面', '抛光/酸洗钝化/PE覆塑'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'plastic',
+    name: '塑料管',
+    desc: '塑料管材涵盖 PE 给排水管、PVC 给水管、排水管、PPR 冷热水管及通信电力护套管等多品类系列，产品整体质轻耐腐蚀，内壁通畅不易结垢，流体输送阻力小，现场施工便捷高效，综合性价比突出。PPR 管可稳定承担建筑家装冷热水输送任务，PE 管材适配市政给水、室外排水排污工况，PVC 管材用于建筑给排水系统，通信电力护套管则实现线缆防护隔离，可充分满足住宅、工装、市政机电等绝大多数场景下的给排水输送及线缆敷设配套需求。',
+    products: [
+      {
+        name: '市政用管',
+        desc: '专为各类市政工程项目配套使用的 PE、PVC 管材，优良抗老化能力，可适应地下复杂土壤环境，抵御酸碱侵蚀；管材流体流通阻力小，输水排污效率高；产品重量轻便，现场切割对接作业简单，施工效率高。',
+        img: '/assets/products/plastic/plastic-01.png',
+        params: [
+          ['材质', 'PE、PVC'],
+          ['口径', 'DN15-DN300'],
+          ['工作压力', '0-2.5Mpa'],
+          ['连接', '热熔/承插/胶粘'],
+          ['场景', '自来水/排污/电力通信'],
+        ],
+      },
+      {
+        name: '民用管',
+        desc: '采用优质硬聚氯乙烯、聚丙烯材料加工而成，展现出卓越的耐腐蚀、耐磨损性能及高强度特点。内壁光滑，减少水流阻力，提升给排水效率，同时降低噪音污染。轻质材料便于运输与安装。',
+        img: '/assets/products/plastic/plastic-02.png',
+        params: [
+          ['材质', 'PVC、PPR'],
+          ['口径', 'DN15-DN300'],
+          ['工作压力', '0-2.5Mpa'],
+          ['连接', '热熔/承插/胶粘'],
+          ['场景', '自来水/排污/热水/电力套管'],
+        ],
+      },
+      {
+        name: '其他管道',
+        desc: '以优质聚乙烯树脂或聚氯乙烯为主要原料，加工成不同领域管材，包括耐高温改性聚丙烯（MPP）电力套管、燃气管、农用管等多领域多用途管道。',
+        img: '/assets/products/plastic/plastic-03.png',
+        params: [
+          ['材质', 'PVC、PE 等'],
+          ['口径', 'DN15-DN300'],
+          ['工作压力', '0-2.5Mpa'],
+          ['连接', '承插/胶粘/热熔'],
+          ['场景', '灌溉/电力通信/燃气/工业流体'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'electromech',
+    name: '机电配套产品',
+    desc: '配套供应各类阀门、桥架、电线电缆、消防器材及五金辅材，品类齐全，性能稳定可靠，适配给排水、暖通供水、电力通信、工业流体等系统，为各类工程项目提供完备的机电物资配套支撑。',
+    products: [
+      {
+        name: '设备类',
+        desc: '配套供应各类阀门、桥架、线缆及相关机电设备配件，品类齐全，性能稳定可靠，适配给排水、暖通供水系统，为各类工程项目提供完备的机电物资配套支撑。',
+        img: '/assets/products/electromech/electro-01.png',
+        params: null,
+      },
+      {
+        name: '配套配件类',
+        desc: '提供管材标准常规配件及各类非标定制配件，规格齐全，适配不锈钢、塑料管道系统，可满足不同项目的安装接驳与个性化配套需求。',
+        img: '/assets/products/electromech/electro-02.png',
+        params: null,
+      },
+      {
+        name: '辅材类',
+        desc: '配套供应螺栓、丝扣管件等各类五金辅材，品类丰富，适配管道机电项目安装紧固接驳，保障工程现场装配落地。',
+        img: '/assets/products/electromech/electro-03.png',
+        params: null,
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} keywords={keywords}>
+  <!-- 区块 1: 页面 Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-hero__title">产品中心</h1>
+      <div class="page-hero__en">PRODUCTS</div>
+      <p class="page-hero__sub">三大产品体系，覆盖建筑给排水全场景需求</p>
+    </div>
+  </section>
+
+  <!-- 区块 2: 分类导航 Tab -->
+  <section class="section" style="padding-bottom: 0;">
+    <div class="container">
+      <div class="tabs" id="productTabs">
+        {categories.map((c, i) => (
+          <a
+            href={`#${c.id}`}
+            class={i === 0 ? 'is-active' : ''}
+            data-target={c.id}
+          >
+            {c.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块 3-5: 三个分类 -->
+  {categories.map(c => (
+    <section class="section" id={c.id}>
+      <div class="container">
+        <div class="cat-block">
+          <div class="cat-block__header">
+            <h2 class="cat-block__name">{c.name}</h2>
+            <p class="cat-block__desc">{c.desc}</p>
+          </div>
+          <div class="product-grid">
+            {c.products.map(p => (
+              <div class="product-card">
+                <div class="product-card__media">
+                  <img src={p.img} alt={p.name} loading="lazy" />
+                </div>
+                <div class="product-card__body">
+                  <h3 class="product-card__title">{p.name}</h3>
+                  <p class="product-card__desc">{p.desc}</p>
+                  {p.params && (
+                    <ul class="product-card__params">
+                      {p.params.map(([k, v]) => (
+                        <li><span>{k}</span><span>{v}</span></li>
+                      ))}
+                    </ul>
+                  )}
+                  {!p.params && (
+                    <p class="product-card__desc" style="font-style: italic; color: var(--color-text-muted);">规格详询业务人员</p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- 联系 CTA -->
+  <ContactCTA />
+</BaseLayout>
+
+<script>
+  // Tab 点击高亮 + 滚动联动
+  const tabs = document.querySelectorAll<HTMLAnchorElement>('#productTabs a');
+  const sections = Array.from(tabs).map(t => {
+    const id = t.dataset.target;
+    return id ? document.getElementById(id) : null;
+  });
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', (e) => {
+      tabs.forEach(t => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+    });
+  });
+
+  // 滚动监听，更新高亮
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            tabs.forEach(t => {
+              if (t.dataset.target === id) {
+                tabs.forEach(x => x.classList.remove('is-active'));
+                t.classList.add('is-active');
+              }
+            });
+          }
+        });
+      },
+      { rootMargin: '-30% 0px -60% 0px', threshold: 0 }
+    );
+    sections.forEach(s => s && obs.observe(s));
+  }
+</script>

@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = '404 页面未找到 | 捷创智为 JVI Tech';
+const description = '您访问的页面不存在，请返回首页继续浏览。';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="notfound">
+    <div class="notfound__code">404</div>
+    <h1 class="notfound__title">页面未找到</h1>
+    <p class="notfound__desc">抱歉，您访问的页面不存在或已被移除。</p>
+    <div>
+      <a href="/" class="btn btn--primary">返回首页</a>
+    </div>
+  </div>
+</BaseLayout>

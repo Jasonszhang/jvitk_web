@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+
+const title = '联系我们 | 捷创智为 JVI Tech';
+const description = '捷创智为联系方式与在线咨询入口';
+const keywords = '联系捷创智为,深圳建材公司';
+
+const cards = [
+  {
+    icon: '📍',
+    title: '公司地址',
+    html: '深圳市龙华区<br />华侨新村 55 栋 105',
+  },
+  {
+    icon: '📞',
+    title: '联系电话',
+    html: '+86 0755-12345678<br /><span style="color:var(--color-text-muted);font-size:var(--text-xs);">9:00-18:00 工作日</span><br />+86 17854283860<br /><span style="color:var(--color-text-muted);font-size:var(--text-xs);">24h 销售热线</span>',
+  },
+  {
+    icon: '✉',
+    title: '电子邮箱',
+    html: 'service@jvitk.com<br /><span style="color:var(--color-text-muted);font-size:var(--text-xs);">业务咨询 / 合作洽谈</span>',
+  },
+  {
+    icon: '🕘',
+    title: '工作时间',
+    html: '周一至周五<br />9:00 - 18:00',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} keywords={keywords}>
+  <!-- 区块 1: 页面 Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-hero__title">联系我们</h1>
+      <div class="page-hero__en">CONTACT US</div>
+      <p class="page-hero__sub">如果您有产品咨询、合作洽谈、解决方案定制等需求，欢迎通过以下方式联系我们，我们将在 1 个工作日内回复您。</p>
+    </div>
+  </section>
+
+  <!-- 区块 2: 4 个联系卡片 -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        {cards.map(c => (
+          <div class="contact-card">
+            <div class="contact-card__icon">{c.icon}</div>
+            <h3 class="contact-card__title">{c.title}</h3>
+            <p class="contact-card__text" set:html={c.html}></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块 3: 表单 + 地图 -->
+  <section class="section section--soft">
+    <div class="container">
+      <SectionTitle zh="在线咨询" en="ONLINE INQUIRY" sub="请填写以下信息，我们将在 1 个工作日内回复" />
+      <div class="contact-grid-2">
+        <!-- 表单 -->
+        <form class="form" id="contactForm" novalidate>
+          <h3 class="form__title">给我们留言</h3>
+
+          <div class="form__row">
+            <div class="form__group">
+              <label for="name" class="is-required">姓名</label>
+              <input type="text" id="name" name="name" required autocomplete="name" />
+              <div class="form__error">请填写您的姓名</div>
+            </div>
+            <div class="form__group">
+              <label for="company">公司</label>
+              <input type="text" id="company" name="company" autocomplete="organization" />
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="form__group">
+              <label for="phone" class="is-required">电话</label>
+              <input type="tel" id="phone" name="phone" required autocomplete="tel" />
+              <div class="form__error">请填写联系电话</div>
+            </div>
+            <div class="form__group">
+              <label for="email" class="is-required">邮箱</label>
+              <input type="email" id="email" name="email" required autocomplete="email" />
+              <div class="form__error">请填写正确的邮箱地址</div>
+            </div>
+          </div>
+
+          <div class="form__group">
+            <label for="topic">咨询类型</label>
+            <select id="topic" name="topic">
+              <option value="product">产品咨询</option>
+              <option value="solution">解决方案咨询</option>
+              <option value="cooperation">合作洽谈</option>
+              <option value="quote">询价 / 报价</option>
+              <option value="other">其他</option>
+            </select>
+          </div>
+
+          <div class="form__group">
+            <label for="message" class="is-required">咨询内容</label>
+            <textarea id="message" name="message" required placeholder="请简要描述您的需求（如产品规格、应用场景、项目体量等）"></textarea>
+            <div class="form__error">请填写咨询内容</div>
+          </div>
+
+          <button type="submit" class="btn btn--primary" style="width: 100%;">提交咨询</button>
+          <div class="form__msg" id="formMsg"></div>
+        </form>
+
+        <!-- 地图 -->
+        <div class="map-block">
+          <div class="map-block__head">
+            <h3 class="map-block__title">公司位置</h3>
+            <p class="map-block__addr">深圳市龙华区华侨新村 55 栋 105</p>
+          </div>
+          <div class="map-block__body">
+            <div style="text-align:center; z-index:2;">
+              <p>地图加载中</p>
+              <p style="font-size:var(--text-xs); margin-top:8px; color: var(--color-text-muted);">坐标待补充 ｜ 后续将嵌入高德/百度地图</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contactForm') as HTMLFormElement | null;
+  const msg = document.getElementById('formMsg');
+
+  const showError = (input: HTMLInputElement | HTMLTextAreaElement, show: boolean) => {
+    const group = input.closest('.form__group');
+    if (group) group.classList.toggle('is-error', show);
+  };
+
+  const validateEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form) return;
+
+    const name = form.querySelector<HTMLInputElement>('#name');
+    const phone = form.querySelector<HTMLInputElement>('#phone');
+    const email = form.querySelector<HTMLInputElement>('#email');
+    const message = form.querySelector<HTMLTextAreaElement>('#message');
+
+    let ok = true;
+    if (name && !name.value.trim()) { showError(name, true); ok = false; } else if (name) showError(name, false);
+    if (phone && !phone.value.trim()) { showError(phone, true); ok = false; } else if (phone) showError(phone, false);
+    if (email && !validateEmail(email.value.trim())) { showError(email, true); ok = false; } else if (email) showError(email, false);
+    if (message && !message.value.trim()) { showError(message, true); ok = false; } else if (message) showError(message, false);
+
+    if (!ok) {
+      if (msg) { msg.className = 'form__msg is-error'; msg.textContent = '请检查并填写必填项'; }
+      return;
+    }
+
+    // 模拟提交成功（无后端）
+    if (msg) { msg.className = 'form__msg is-success'; msg.textContent = '感谢您的咨询！我们将在 1 个工作日内通过电话或邮件回复您。'; }
+    form.reset();
+  });
+
+  // 输入时清除错误
+  form?.querySelectorAll('input, textarea').forEach(el => {
+    el.addEventListener('input', () => {
+      const group = (el as HTMLElement).closest('.form__group');
+      group?.classList.remove('is-error');
+    });
+  });
+</script>

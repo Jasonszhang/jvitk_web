@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+
+const title = '捷创智为 JVI Tech | 建筑给排水系统材料服务商';
+const description =
+  '深圳捷创智为科技有限公司专注于建筑建材领域，主营薄壁不锈钢管、塑料管材及机电配套产品，覆盖给排水管材、机电配套、五金辅材等多品类物资供应，服务大湾区工程项目。';
+const keywords =
+  '捷创智为,薄壁不锈钢管,塑料管,机电配套,建筑给排水,大湾区建材';
+
+const stats = [
+  { num: '2020', unit: '年', label: '成立年份' },
+  { num: '50+', unit: '家', label: '累计客户' },
+  { num: '200+', unit: '种', label: '产品规格' },
+  { num: '6+', unit: '城市', label: '服务区域' },
+];
+
+const biz = [
+  {
+    title: '薄壁不锈钢管',
+    desc: '选用 304/316L 奥氏体不锈钢材质，双卡压、沟槽、环压等多工艺连接，正常使用寿命 70 年以上，适配建筑冷热水、直饮水、机电给排水系统。',
+    img: '/assets/products/stainless/stainless-01.png',
+    href: '/products#stainless',
+  },
+  {
+    title: '塑料管材',
+    desc: 'PE、PVC、PPR、MPP 等多品类系列，质轻耐腐蚀，流体输送阻力小，现场施工便捷高效，覆盖给排水、市政、电力通信等场景。',
+    img: '/assets/products/plastic/plastic-01.png',
+    href: '/products#plastic',
+  },
+  {
+    title: '机电配套产品',
+    desc: '配套供应阀门、桥架、线缆、消防器材及五金辅材，品类齐全、性能稳定，为工程项目提供完备的机电物资配套支撑。',
+    img: '/assets/products/electromech/electro-01.png',
+    href: '/products#electromech',
+  },
+];
+
+const timeline = [
+  { year: '2014', text: '创始人正式投身建材行业，积累行业供应链与项目服务经验' },
+  { year: '2018', text: '开展前期筹备，布局大湾区建材批发业务' },
+  { year: '2020', text: '前身企业成立，聚焦市政、建筑管材批发业务' },
+  { year: '2021', text: '拓展薄壁不锈钢管材产品线，完善给排水产品矩阵' },
+  { year: '2022', text: '业务规模稳步增长，年销售额首次突破千万' },
+  { year: '2023', text: '入选中国建筑、特区建工、深圳建工、广田集团等分供合作单位' },
+  { year: '2024', text: '持续拓展项目资源，累计服务合作客户 50+ 家' },
+  { year: '2025', text: '完成品牌全面升级，启用"捷创智为"全新品牌，深耕优质工程客户' },
+  { year: '2026', text: '夯实大湾区供应能力，迈向一站式建材配套服务新阶段' },
+];
+
+const values = [
+  { icon: '✓', title: '诚信为本', desc: '恪守"信誉第一，诚信为本"的经营方针，透明报价、坦诚沟通。' },
+  { icon: '★', title: '品质为先', desc: '产品品类丰富、规格齐全，品质稳定可靠，从源头把控交付质量。' },
+  { icon: '♥', title: '客户至上', desc: '围绕工程项目需求，提供选型、配套、供货、售后全流程支持。' },
+  { icon: '◆', title: '务实创新', desc: '立足服务型建材赛道，整合上下游资源，持续优化供应效率。' },
+];
+
+const solCards = [
+  {
+    icon: '01',
+    title: '建筑给排水系统解决方案',
+    desc: '针对住宅、公建、厂房等建筑项目，提供薄壁不锈钢管、PPR、PE、PVC 全系列给排水管材、管件及五金辅材一体化供应。',
+  },
+  {
+    icon: '02',
+    title: '市政管网工程解决方案',
+    desc: '面向城市市政项目，提供大口径不锈钢管、PE、PVC 市政给排水管材、配套阀门及辅材，适配给水、雨污排水、管网改造工程。',
+  },
+  {
+    icon: '03',
+    title: '机电配套解决方案',
+    desc: '围绕暖通、泵房、净化水、通信电力等机电专业需求，供应管道、阀门、桥架、线缆护套管、五金辅材等机电物资。',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} keywords={keywords}>
+  <!-- 区块 1: Hero Banner -->
+  <section
+    class="hero"
+    style={`background-image: url('/assets/image/banner-home.jpg');`}
+  >
+    <div class="hero__overlay"></div>
+    <div class="container">
+      <div class="hero__inner">
+        <div class="hero__en">JVI TECH · BUILDING WATER SUPPLY & DRAINAGE</div>
+        <h1 class="hero__title">
+          捷筑管道，<span class="hero__title--accent">创智配套</span>，为安致远
+        </h1>
+        <p class="hero__subtitle">
+          建筑给排水系统材料服务商 ｜ 立足深圳，辐射大湾区
+        </p>
+        <div class="hero__actions">
+          <a href="/products" class="btn btn--primary">了解产品</a>
+          <a href="/contact" class="btn btn--outline">联系我们</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块 2: 核心数据 -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="stats">
+        {stats.map(s => (
+          <div class="stat">
+            <div class="stat__num">
+              {s.num}
+              <span class="stat__unit">{s.unit}</span>
+            </div>
+            <div class="stat__label">{s.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块 3: 公司概述 -->
+  <section class="section">
+    <div class="container">
+      <SectionTitle zh="关于我们" en="ABOUT JVI TECH" sub="立足深圳，辐射大湾区" />
+      <div class="about-block">
+        <div class="about-block__text">
+          <p>
+            深圳捷创智为科技有限公司坐落于深圳市龙华区，专注于建筑建材领域的批发与零售业务。公司主营薄壁不锈钢管、塑料管材及配件、钢材钢管、桥架、阀门配件、电线电缆、消防器材及配套辅材等产品，覆盖给排水管材、机电配套、五金辅材等多品类物资供应。
+          </p>
+          <p>
+            公司产品品类丰富、规格齐全，品质稳定可靠，广泛应用于建筑建设、市政工程、污水处理、通信网络工程项目，同时深度服务学校、医院、商业综合体等公建项目。
+          </p>
+          <p>
+            业务以深圳为核心，辐射广州、惠州、佛山、珠海、东莞等粤港澳大湾区主要城市，构建高效的区域建材供应服务网络。
+          </p>
+        </div>
+        <div class="about-block__media">
+          <img
+            src="/assets/products/stainless/stainless-01.png"
+            alt="捷创智为建材产品"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块 4: 使命愿景 -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="mv-grid">
+        <div class="mv-card">
+          <div class="mv-card__icon">◆</div>
+          <h3 class="mv-card__title">企业使命</h3>
+          <p class="mv-card__desc">汇聚优质建材资源，为工程项目提供可靠高效的一站式物资配套服务。</p>
+        </div>
+        <div class="mv-card" style="border-top-color: var(--color-text-primary);">
+          <div class="mv-card__icon" style="background: rgba(15,15,15,0.08); color: var(--color-text-primary);">◆</div>
+          <h3 class="mv-card__title">企业愿景</h3>
+          <p class="mv-card__desc">深耕大湾区建材供应链，打造值得信赖的服务型建材标杆企业。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块 5: 业务三大分类 -->
+  <section class="section">
+    <div class="container">
+      <SectionTitle zh="核心业务" en="CORE BUSINESS" sub="三大产品体系，全场景覆盖" />
+      <div class="biz-grid">
+        {biz.map(b => (
+          <div class="biz-card">
+            <div class="biz-card__media">
+              <img src={b.img} alt={b.title} loading="lazy" />
+            </div>
+            <div class="biz-card__body">
+              <h3 class="biz-card__title">{b.title}</h3>
+              <p class="biz-card__desc">{b.desc}</p>
+              <a href={b.href} class="biz-card__link">查看更多</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块 6: 发展历程 -->
+  <section class="section section--soft">
+    <div class="container">
+      <SectionTitle zh="发展历程" en="OUR JOURNEY" sub="每一步，都是与客户的共同成长" />
+      <div class="timeline">
+        {timeline.map(t => (
+          <div class="tl-item">
+            <span class="tl-item__dot"></span>
+            <div class="tl-item__year">{t.year}</div>
+            <div class="tl-item__text">{t.text}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块 7: 公司价值观 -->
+  <section class="section">
+    <div class="container">
+      <SectionTitle zh="核心价值观" en="OUR VALUES" />
+      <div class="values-grid">
+        {values.map(v => (
+          <div class="value-card">
+            <div class="value-card__icon">{v.icon}</div>
+            <h3 class="value-card__title">{v.title}</h3>
+            <p class="value-card__desc">{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块 8: 解决方案入口 -->
+  <section class="section section--soft">
+    <div class="container">
+      <SectionTitle zh="解决方案" en="SOLUTIONS" sub="围绕工程项目场景，提供配套供货" />
+      <div class="sol-grid">
+        {solCards.map(s => (
+          <div class="sol-card">
+            <div class="sol-card__icon">{s.icon}</div>
+            <h3 class="sol-card__title">{s.title}</h3>
+            <p class="sol-card__desc">{s.desc}</p>
+            <a href="/solutions" class="biz-card__link">查看详情</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块 9: 联系 CTA -->
+  <ContactCTA />
+</BaseLayout>

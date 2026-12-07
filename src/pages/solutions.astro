@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+
+const title = '解决方案 | 捷创智为 JVI Tech';
+const description =
+  '捷创智为提供建筑给排水、市政管网、机电配套等一站式建材解决方案。';
+const keywords = '解决方案,建筑给排水,市政管网,机电配套';
+
+const solutions = [
+  {
+    no: '01',
+    title: '建筑给排水系统解决方案',
+    desc: '针对住宅、公建、厂房等建筑项目，提供薄壁不锈钢管、PPR、PE、PVC 全系列给排水管材、管件及五金辅材一体化供应，覆盖冷热水、直饮水、排水排污系统。依托完善仓储配送体系，匹配家装、工装项目施工节奏，提供选型建议、物资配套、供货交付全流程支持，保障建筑供水排水系统安全稳定运行。',
+    caps: [
+      '不锈钢、塑料管材多品类一站式供货',
+      '提供给排水系统选型与技术参考支持',
+      '仓配一体化，保障项目按期供货',
+      '标准及非标管道配件配套齐全',
+    ],
+    tags: ['商业地产', '住宅建筑', '医院学校', '工业厂房', '酒店综合体'],
+  },
+  {
+    no: '02',
+    title: '市政管网工程解决方案',
+    desc: '面向城市市政项目，提供大口径不锈钢管、PE、PVC 市政给排水管材、配套阀门及相关辅材，适配市政给水输送、雨污排水、管网改造等工程需求。依托大湾区仓储资源，可满足大批量项目供货，配合工程进度完成分批次交付，为市政管网建设提供稳定可靠的物资配套保障。',
+    caps: [
+      '市政级管材管件全品类物资供应',
+      '适配大规模工程项目批量供货',
+      '项目按需分批次配送交付',
+      '兼容新建、改造类管网项目需求',
+    ],
+    tags: ['市政给水工程', '雨污排水管网', '城市管网改造', '污水处理项目', '园区市政配套'],
+  },
+  {
+    no: '03',
+    title: '机电配套解决方案',
+    desc: '围绕暖通、泵房、净化水、通信电力等机电专业需求，供应各类管道、阀门、桥架、线缆护套管、螺栓丝扣五金辅材等机电物资。兼顾标准产品与定制化配件，为泵房供水、暖通循环、线缆防护、工业流体输送等场景提供成套配套供货，助力机电工程项目高效落地。',
+    caps: [
+      '机电多品类物资集成配套供应',
+      '标准配件+非标定制配件供给',
+      '适配泵房、暖通、工业复杂工况',
+      '工程化成套供货，简化采购流程',
+    ],
+    tags: ['建筑机电安装', '泵房供水系统', '暖通空调工程', '通信电力工程', '工业及净化水项目'],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} keywords={keywords}>
+  <!-- 区块 1: 页面 Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-hero__title">解决方案</h1>
+      <div class="page-hero__en">SOLUTIONS</div>
+      <p class="page-hero__sub">面向工程项目场景的一站式建材配套方案</p>
+    </div>
+  </section>
+
+  <!-- 区块 2-4: 三大方案 -->
+  <section class="section">
+    <div class="container">
+      {solutions.map(s => (
+        <div class="sol-detail">
+          <div class="sol-detail__icon">{s.no}</div>
+          <div class="sol-detail__body">
+            <h3>{s.title}</h3>
+            <p class="sol-detail__desc">{s.desc}</p>
+            <ul class="sol-detail__list">
+              {s.caps.map(c => <li>{c}</li>)}
+            </ul>
+            <div class="sol-detail__tags">
+              {s.tags.map(t => <span>{t}</span>)}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 区块 5: CTA -->
+  <section class="section cta-section">
+    <div class="container">
+      <SectionTitle zh="定制方案咨询" en="CUSTOM SOLUTION" sub="针对不同项目体量与场景，可提供选型建议、物资清单与配套供货方案。" />
+      <a href="/contact" class="btn btn--primary">立即咨询</a>
+    </div>
+  </section>
+</BaseLayout>
