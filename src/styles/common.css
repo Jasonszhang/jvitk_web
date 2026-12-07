@@ -295,7 +295,7 @@ select {
 .hero {
   position: relative;
   aspect-ratio: 12 / 5; /* 与 banner 原图 1920×800 一致，等比完整显示不裁剪 */
-  min-height: 420px; /* 窄屏保底，避免过矮导致文字溢出 */
+  min-height: 480px; /* 窄屏保底，避免过矮导致文字溢出 */
   overflow: hidden;
   color: #fff;
 }
@@ -1298,7 +1298,7 @@ select {
     padding: 32px 0;
   }
   .hero {
-    min-height: 480px;
+    min-height: 560px;
   }
   .hero__title {
     font-size: var(--text-3xl);
