@@ -287,15 +287,36 @@ select {
   color: var(--color-primary-light);
 }
 
-/* ===== Hero ===== */
+/* ===== Hero 轮播 ===== */
 .hero {
   position: relative;
   min-height: 560px;
+  overflow: hidden;
+  color: #fff;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
   background-size: cover;
   background-position: center;
   display: flex;
   align-items: center;
-  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease-in-out;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.hero-slide .container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
 }
 
 .hero__overlay {
@@ -347,6 +368,35 @@ select {
   display: flex;
   gap: var(--space-3);
   flex-wrap: wrap;
+}
+
+.hero__dots {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 3;
+}
+
+.hero__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transition: all var(--transition);
+}
+
+.hero__dot:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.hero__dot.is-active {
+  width: 26px;
+  border-radius: 5px;
+  background: #fff;
 }
 
 /* ===== Page Hero (小图) ===== */

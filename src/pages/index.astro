@@ -9,6 +9,25 @@ const description =
 const keywords =
   '捷创智为,薄壁不锈钢管,塑料管,机电配套,建筑给排水,大湾区建材';
 
+const heroSlides = [
+  {
+    img: '/assets/image/banner-home.jpg',
+    en: 'JVI TECH · BUILDING WATER SUPPLY & DRAINAGE',
+    titlePre: '捷筑管道，',
+    titleAccent: '创智配套',
+    titlePost: '，为安致远',
+    subtitle: '建筑给排水系统材料服务商 ｜ 立足深圳，辐射大湾区',
+  },
+  {
+    img: '/assets/image/banner2.png',
+    en: 'JVI TECH · BUILDING DECORATION MATERIALS',
+    titlePre: '建筑',
+    titleAccent: '装饰',
+    titlePost: '材料',
+    subtitle: '建筑装饰材料服务商 ｜ 立足深圳，辐射大湾区',
+  },
+];
+
 const stats = [
   { num: '2020', unit: '年', label: '成立年份' },
   { num: '50+', unit: '家', label: '累计客户' },
@@ -76,26 +95,37 @@ const solCards = [
 ---
 
 <BaseLayout title={title} description={description} keywords={keywords}>
-  <!-- 区块 1: Hero Banner -->
-  <section
-    class="hero"
-    style={`background-image: url('/assets/image/banner-home.jpg');`}
-  >
-    <div class="hero__overlay"></div>
-    <div class="container">
-      <div class="hero__inner">
-        <div class="hero__en">JVI TECH · BUILDING WATER SUPPLY & DRAINAGE</div>
-        <h1 class="hero__title">
-          捷筑管道，<span class="hero__title--accent">创智配套</span>，为安致远
-        </h1>
-        <p class="hero__subtitle">
-          建筑给排水系统材料服务商 ｜ 立足深圳，辐射大湾区
-        </p>
-        <div class="hero__actions">
-          <a href="/products" class="btn btn--primary">了解产品</a>
-          <a href="/contact" class="btn btn--outline">联系我们</a>
+  <!-- 区块 1: Hero Banner 轮播 -->
+  <section class="hero" id="heroSlider">
+    {heroSlides.map((s, i) => (
+      <div
+        class={`hero-slide${i === 0 ? ' is-active' : ''}`}
+        style={`background-image: url('${s.img}');`}
+      >
+        <div class="hero__overlay"></div>
+        <div class="container">
+          <div class="hero__inner">
+            <div class="hero__en">{s.en}</div>
+            <h1 class="hero__title">
+              {s.titlePre}<span class="hero__title--accent">{s.titleAccent}</span>{s.titlePost}
+            </h1>
+            <p class="hero__subtitle">{s.subtitle}</p>
+            <div class="hero__actions">
+              <a href="/products" class="btn btn--primary">了解产品</a>
+              <a href="/contact" class="btn btn--outline">联系我们</a>
+            </div>
+          </div>
         </div>
       </div>
+    ))}
+    <div class="hero__dots">
+      {heroSlides.map((s, i) => (
+        <button
+          class={`hero__dot${i === 0 ? ' is-active' : ''}`}
+          data-index={i}
+          aria-label={`切换到第 ${i + 1} 张`}
+        ></button>
+      ))}
     </div>
   </section>
 
@@ -234,3 +264,41 @@ const solCards = [
   <!-- 区块 9: 联系 CTA -->
   <ContactCTA />
 </BaseLayout>
+
+<script>
+  // Hero 轮播：自动切换 + 圆点跳转 + 悬停暂停
+  const slider = document.getElementById('heroSlider');
+  if (slider) {
+    const slides = Array.from(slider.querySelectorAll('.hero-slide'));
+    const dots = Array.from(slider.querySelectorAll('.hero__dot'));
+    let current = 0;
+    let timer: ReturnType<typeof setInterval> | undefined;
+
+    const go = (i: number) => {
+      slides[current].classList.remove('is-active');
+      dots[current]?.classList.remove('is-active');
+      current = (i + slides.length) % slides.length;
+      slides[current].classList.add('is-active');
+      dots[current]?.classList.add('is-active');
+    };
+
+    const start = () => {
+      stop();
+      timer = setInterval(() => go(current + 1), 5000);
+    };
+    const stop = () => {
+      if (timer) clearInterval(timer);
+    };
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        go(i);
+        start();
+      });
+    });
+
+    slider.addEventListener('mouseenter', stop);
+    slider.addEventListener('mouseleave', start);
+    start();
+  }
+</script>
